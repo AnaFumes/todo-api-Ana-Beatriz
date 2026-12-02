@@ -17,8 +17,18 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 _(Sprint 2: uma linha para cada rota da API)_
 
 | Método | Rota | O que faz | Status de sucesso |
-|---|---|---|:---:|
-| GET | /tarefas | _(preencher)_ | 200 |
+| :--- | :--- | :--- | :---: |
+| GET | /tarefas | Lista todas as tarefas | 200 |
+| GET | /tarefas/:id | Busca uma tarefa específica pelo ID | 200 |
+| POST | /tarefas | Cria uma nova tarefa | 201 |
+| PUT | /tarefas/:id | Atualiza todos os dados de uma tarefa | 200 |
+| PATCH | /tarefas/:id | Atualiza parcialmente os dados de uma tarefa | 200 |
+| DELETE | /tarefas/:id | Remove uma tarefa pelo ID | 200 |
+| GET | /categorias | Lista todas as categorias | 200 |
+| GET | /categorias/:id | Busca uma categoria específica pelo ID | 200 |
+| POST | /categorias | Cria uma nova categoria | 201 |
+| DELETE | /categorias/:id | Remove uma categoria pelo ID | 200 |
+
 
 ## Diagrama de classes
 
