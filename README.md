@@ -46,7 +46,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 **Quadro no início:**
 
-![Quadro no início do Sprint 2]()
+![Quadro no início do Sprint 2](docs/Sprint2-inicio.png)
 
 **Quadro no fim:**
 
