@@ -1,9 +1,10 @@
 const express = require("express");
-const tarefaRoutes = require("./tarefaRoutes");
-
 const router = express.Router();
 
+const categoriasRoutes = require("./categoriasRoutes");
+const tarefaRoutes = require("./tarefaRoutes");
+
+router.use("/categorias", categoriasRoutes);
 router.use("/tarefas", tarefaRoutes);
-// Sprint 2: a rota de /categorias entra aqui.
 
 module.exports = router;
