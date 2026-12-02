@@ -66,6 +66,6 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ## Reflexão final
 
-- **O que aprendi:** Como as etapas de validação e funcionamento da API funcionam
-- **O que foi mais difícil:** Corrigir erros
-- **O que eu faria diferente:** Melhoria minha estratégia para a realização da tarefa
+- **O que aprendi:** Pude compreender melhor como as etapas de validação e funcionamento da API funcionam.
+- **O que foi mais difícil:** Analisar e corrigir erros.
+- **O que eu faria diferente:** Para a proxima melhoria minha estratégia para a realização da tarefa e buscaria administrar melhor meu tempo.
