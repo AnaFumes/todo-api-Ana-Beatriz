@@ -21,4 +21,52 @@ async function criar(req, res) {
     res.status(201).json(novaTarefa);
 }
 
-module.exports = { listar, buscarPorId, criar };
+async function atualizar(req, res) {
+  const erro = tarefaService.atualizarTarefa(req.body);
+  if (erro) {
+    return res.status(400).json({ erro: erro });
+  }
+
+  const id = req.params.id;
+  const tarefaAtualizada = await tarefaService.atualizarTarefa(id, req.body);
+
+  if (!tarefaAtualizada) {
+    return res.status(404).json({ erro: "Tarefa nao encontrado" });
+  }
+  return res.status(200).json(tarefaAtualizada);
+}
+
+async function atualizarParcial (req, res) {
+  const erro = tarefaService.atualizarTarefa(req.body, true);
+  if (erro) {
+    return res.status(400).json({ erro: erro });
+  }
+
+  const id = req.params.id;
+  const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(id, req.body);
+
+  if (!tarefaAtualizada) {
+    return res.status(404).json({ erro: "Tarefa nao encontrado" });
+  }
+  return res.status(200).json(tarefaAtualizada);
+}
+
+
+async function atualizarParcialTarefa (req, res) {
+  const erro = tarefaService.atualizarTarefa(req.body, true);
+  if (erro) {
+    return res.status(400).json({ erro: erro });
+  }
+
+  const id = req.params.id;
+  const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(id, req.body);
+
+  if (!tarefaAtualizada) {
+    return res.status(404).json({ erro: "Tarefa nao encontrado" });
+  }
+  return res.status(200).json(tarefaAtualizada);
+}
+
+
+
+module.exports = { listar, buscarPorId, criar, atualizar,atualizarParcialTarefa, atualizarParcial };
