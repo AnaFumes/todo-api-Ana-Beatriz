@@ -17,12 +17,24 @@ async function buscarPorId(req, res) {
 }
 
 async function criar(req, res) {
+  const erro = tarefaService.validarTarefa(req.body, true);
+  if (erro) {
+    res.status(400).json({ erro: erro });
+    return;
+  }
+
     const novaTarefa = await tarefaService.criarTarefa(req.body);
     res.status(201).json(novaTarefa);
 }
 
 async function atualizar(req, res) {
-  const erro = tarefaService.atualizarTarefa(req.body);
+  const erro = tarefaService.validarTarefa(req.body, true);
+  if (erro) {
+    res.status(400).json({ erro: erro });
+    return;
+  }
+
+  const tarefa = tarefaService.atualizarTarefa(req.body);
   if (erro) {
     return res.status(400).json({ erro: erro });
   }
@@ -37,7 +49,7 @@ async function atualizar(req, res) {
 }
 
 async function atualizarParcial (req, res) {
-  const erro = tarefaService.atualizarTarefa(req.body, true);
+  const erro = tarefaService.atualizarTarefa(req.body, false);
   if (erro) {
     return res.status(400).json({ erro: erro });
   }
@@ -75,5 +87,7 @@ async function deletar(req, res) {
   }
   res.status(204).send();
 }
+
+
 
 module.exports = { listar, buscarPorId, criar, atualizar,atualizarParcialTarefa, atualizarParcial, deletar };
