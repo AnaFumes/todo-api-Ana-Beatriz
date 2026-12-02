@@ -2,50 +2,56 @@
 
 const { db } = require("../config/db");
 
-// Os unicos valores aceitos (use na validacao):
 const PRIORIDADES = ["baixa", "media", "alta"];
 const STATUS = ["a_fazer", "fazendo", "feita"];
 
 async function listarTarefas(filtros) {
-const [linhas] = await db.query("SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id");
-let resultado = linhas;
+    const [linhas] = await db.query(
+        "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id"
+    );
+    let resultado = linhas;
 
-if (filtros.status) {
-resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
-}
-if (filtros.prioridade) {
-resultado = resultado.filter(
-(tarefa) => tarefa.prioridade === filtros.prioridade);
-}
-return resultado;
+    if (filtros.status) {
+        resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
+    }
+
+    if (filtros.prioridade) {
+        resultado = resultado.filter(
+            (tarefa) => tarefa.prioridade === filtros.prioridade
+        );
+    }
+
+    return resultado;
 }
 
 async function buscarTarefaPorId(id) {
-    const [linhas] = await db.query( "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",);
+    const [linhas] = await db.query(
+        "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",
+        [id]
+    );
     return linhas[0];
 }
 
 async function criarTarefa(dados) {
     const [resultado] = await db.query(
-     "INSERT INTO tarefas(titulo, prioridade, status, categoria_id) VALUES(?, ?, ?, ?)",
-    [dados.titulo, dados.prioridade, dados.status, dados.categorias_id ?? null], 
-       
+        "INSERT INTO tarefas(titulo, prioridade, status, categoria_id) VALUES(?, ?, ?, ?)",
+        [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null]
     );
     return await buscarTarefaPorId(resultado.insertId);
 }
 
 async function atualizarTarefa(id, dados) {
     const [resultado] = await db.query(
-    "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null, id ]
+        "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
+        [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null, id]
     );
-    if (resultado.affectedRows === 0 ) return null;
+    if (resultado.affectedRows === 0) return null;
     return await buscarTarefaPorId(id);
 }
 
 async function atualizarParcialTarefa(id, dados) {
     const tarefa = await buscarTarefaPorId(id);
-    if (!tarefa) return null ;
+    if (!tarefa) return null;
     if (dados.titulo !== undefined) tarefa.titulo = dados.titulo;
     if (dados.prioridade !== undefined) tarefa.prioridade = dados.prioridade;
     if (dados.status !== undefined) tarefa.status = dados.status;
@@ -55,14 +61,16 @@ async function atualizarParcialTarefa(id, dados) {
 
 async function deletarTarefa(id) {
     const [resultado] = await db.query("DELETE FROM tarefas WHERE id = ?", [id]);
-    return resultado.affectedRows > 0 ;
+    return resultado.affectedRows > 0;
 }
 
 function validarTarefa(dados, completo) {
     if (!dados) return "Envie os dados da tarefa em JSON";
+
     if (completo && !dados.titulo) return "O titulo e obrigatorio";
     if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
     if (completo && !dados.status) return "O status e obrigatorio";
+
     if (
         dados.prioridade !== undefined &&
         !PRIORIDADES.includes(dados.prioridade)
@@ -75,4 +83,12 @@ function validarTarefa(dados, completo) {
     return null;
 }
 
-module.exports = {listarTarefas, buscarTarefaPorId, criarTarefa, atualizarTarefa, atualizarParcialTarefa, deletarTarefa, validarTarefa };
+module.exports = {
+    listarTarefas,
+    buscarTarefaPorId,
+    criarTarefa,
+    atualizarTarefa,
+    atualizarParcialTarefa,
+    deletarTarefa,
+    validarTarefa
+};

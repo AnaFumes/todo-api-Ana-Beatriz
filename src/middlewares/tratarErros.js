@@ -4,6 +4,10 @@
 function tratarErros(err, req, res, next) {
   console.log("ERRO:", err.code, err.message);
 
+  if (err.type === "entity.parse.failed" || (err instanceof SyntaxError && err.status === 400 && "body" in err)) {
+    res.status(400).json({ erro: "JSON invalido" });
+    return;
+  }
   if (err.code === "ER_NO_REFERENCED_ROW_2") {
     res.status(400).json({ erro: "A categoria informada nao existe" });
     return;

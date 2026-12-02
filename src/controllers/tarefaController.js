@@ -21,8 +21,15 @@ async function criar(req, res) {
         return;
     }
 
-    const novaTarefa = await tarefaService.criarTarefa(req.body);
-    res.status(201).json(novaTarefa);
+    try {
+        const novaTarefa = await tarefaService.criarTarefa(req.body);
+        res.status(201).json(novaTarefa);
+    } catch (err) {
+        if (err.code === "ER_NO_REFERENCED_ROW_2") {
+            return res.status(400).json({ erro: "Categoria nao encontrada" });
+        }
+        throw err;
+    }
 }
 
 async function atualizar(req, res) {
@@ -31,13 +38,18 @@ async function atualizar(req, res) {
         return res.status(400).json({ erro: erro });
     }
 
-    const id = req.params.id;
-    const tarefaAtualizada = await tarefaService.atualizarTarefa(id, req.body);
-
-    if (!tarefaAtualizada) {
-        return res.status(404).json({ erro: "Tarefa nao encontrada" });
+    try {
+        const tarefaAtualizada = await tarefaService.atualizarTarefa(req.params.id, req.body);
+        if (!tarefaAtualizada) {
+            return res.status(404).json({ erro: "Tarefa nao encontrada" });
+        }
+        return res.status(200).json(tarefaAtualizada);
+    } catch (err) {
+        if (err.code === "ER_NO_REFERENCED_ROW_2") {
+            return res.status(400).json({ erro: "Categoria nao encontrada" });
+        }
+        throw err;
     }
-    return res.status(200).json(tarefaAtualizada);
 }
 
 async function atualizarParcial(req, res) {
@@ -46,28 +58,22 @@ async function atualizarParcial(req, res) {
         return res.status(400).json({ erro: erro });
     }
 
-    const id = req.params.id;
-    const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(id, req.body);
-
-    if (!tarefaAtualizada) {
-        return res.status(404).json({ erro: "Tarefa nao encontrada" });
+    try {
+        const tarefa = await tarefaService.atualizarParcialTarefa(
+        req.params.id,
+         req.body,
+        );
+        if (!tarefa) {
+            res.status(404).json({ erro: "Tarefa nao encontrada" });
+            return;
+        }
+        res.status(200).json(tarefa);
+    } catch (err) {
+        if (err.code === "ER_NO_REFERENCED_ROW_2") {
+            return res.status(400).json({ erro: "Categoria nao encontrada" });
+        }
+        throw err;
     }
-    return res.status(200).json(tarefaAtualizada);
-}
-
-async function atualizarParcialTarefa(req, res) {
-    const erro = tarefaService.validarTarefa(req.body, false);
-    if (erro) {
-        return res.status(400).json({ erro: erro });
-    }
-
-    const id = req.params.id;
-    const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(id, req.body);
-
-    if (!tarefaAtualizada) {
-        return res.status(404).json({ erro: "Tarefa nao encontrada" });
-    }
-    return res.status(200).json(tarefaAtualizada);
 }
 
 async function deletar(req, res) {
@@ -79,4 +85,4 @@ async function deletar(req, res) {
     res.status(204).send();
 }
 
-module.exports = { listar, buscarPorId, criar, atualizar, atualizarParcialTarefa, atualizarParcial, deletar };
+module.exports = { listar, buscarPorId, criar, atualizar, atualizarParcial, deletar };
