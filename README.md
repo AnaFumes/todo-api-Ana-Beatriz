@@ -40,22 +40,22 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ![Quadro no fim do Sprint 1](docs/sprint1-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Bônus: 2 de 5
 
 ## Sprint 2 — Categorias e relacionamento
 
 **Quadro no início:**
 
-![Quadro no início do Sprint 2](docs/sprint2-inicio.png)
+![Quadro no início do Sprint 2]()
 
 **Quadro no fim:**
 
-![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
+![Quadro no fim do Sprint 2]()
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: - de 14 · Sprint 2: - de 8 · Bônus: - de 5
 
 ## Reflexão final
 
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que aprendi:** Como as etapas de validação e funcionamento da API funcionam
+- **O que foi mais difícil:** Corrigir erros
+- **O que eu faria diferente:** Melhoria minha estratégia para a realização da tarefa
